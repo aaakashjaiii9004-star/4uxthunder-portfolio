@@ -90,7 +90,7 @@
 
           <div class="hero-metrics" aria-label="Quick stats">
             <div class="metric">
-              <strong>17</strong>
+              <strong>18</strong>
               <span>Video clips in vault</span>
             </div>
             <div class="metric">
@@ -119,17 +119,16 @@
             <div class="monitor-topbar">
               <div class="rec-indicator">
                 <span class="rec-dot" aria-hidden="true"></span>
-                <span>SHOWREEL</span>
+                <span>MAIN SHOWREEL</span>
               </div>
-              <span class="mono-pill" id="heroCounter">CLIP 01 / 17</span>
+              <span class="mono-pill" id="heroCounter">MAIN REEL</span>
             </div>
 
             <div class="monitor-screen">
               <video
                 id="heroVideo"
-                src="videos/Sample-X0Media-X0Clip-X01.mp4"
+                src="videos/Portfolio.mp4"
                 autoplay
-                muted
                 loop
                 playsinline
                 preload="auto"
@@ -139,15 +138,16 @@
 
             <div class="monitor-controls">
               <div class="monitor-tabs" role="tablist" aria-label="Featured reel selector">
-                <button class="m-tab is-active" type="button" role="tab" aria-selected="true" data-index="0">BGMI</button>
-                <button class="m-tab" type="button" role="tab" aria-selected="false" data-index="7">Fitness</button>
-                <button class="m-tab" type="button" role="tab" aria-selected="false" data-index="9">Creator</button>
+                <button class="m-tab is-active" type="button" role="tab" aria-selected="true" data-index="0">Main Reel</button>
+                <button class="m-tab" type="button" role="tab" aria-selected="false" data-index="1">BGMI</button>
+                <button class="m-tab" type="button" role="tab" aria-selected="false" data-index="8">Fitness</button>
+                <button class="m-tab" type="button" role="tab" aria-selected="false" data-index="10">Creator</button>
               </div>
 
               <div class="monitor-btns">
                 <button class="hud-btn" id="heroPrevBtn" type="button" aria-label="Previous clip">&#8592;</button>
                 <button class="hud-btn" id="heroNextBtn" type="button" aria-label="Next clip">&#8594;</button>
-                <button class="hud-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="Toggle audio">Mute off</button>
+                <button class="hud-btn hud-btn-cyan" id="soundToggle" type="button" aria-pressed="true" aria-label="Toggle audio">&#128266; Sound ON</button>
                 <button class="hud-btn hud-btn-cyan" id="heroExpandBtn" type="button" aria-label="Open fullscreen player">&#x26F6;</button>
               </div>
             </div>
@@ -208,7 +208,7 @@
 
           <div class="vault-toolbar">
             <div class="filter-bar" id="videoFilters" role="group" aria-label="Filter videos">
-              <button class="filter-pill is-active" type="button" data-filter="all">All (17)</button>
+              <button class="filter-pill is-active" type="button" data-filter="all">All (18)</button>
               <button class="filter-pill" type="button" data-filter="bgmi">BGMI</button>
               <button class="filter-pill" type="button" data-filter="fitness">Fitness</button>
               <button class="filter-pill" type="button" data-filter="reels">Reels</button>
