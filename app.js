@@ -1,8 +1,9 @@
 const WHATSAPP_NUMBER = '919004080764';
 const EMAIL_ADDRESS = 'aaakashjaiii9004@gmail.com';
 
-// All 17 local videos from Adobe Premiere Pro 25.0 Sample Media
+// Main Showreel + 17 sample clips
 const VIDEOS = [
+  { id: 0,  file: 'Portfolio.mp4',            title: 'Main Showreel — 4UxTHUNDER',  category: 'featured', label: 'Showreel', size: '51.7 MB', role: 'Lead Edit · Sound · Color · Flow', tools: ['Premiere Pro', 'After Effects', 'Sound Design'], note: 'Official main portfolio showreel with full audio.' },
   { id: 1,  file: 'Sample Media Clip 1.mp4',  title: 'Clip 01 — BGMI Reel Opener',  category: 'bgmi',     label: 'BGMI',     size: '15.8 MB', role: 'Lead Edit · Pacing · Hook',     tools: ['Premiere Pro', 'Sound Design'],   note: 'Primary showreel opener built for immediate retention.' },
   { id: 2,  file: 'Sample Media Clip 2.mp4',  title: 'Clip 02 — Fast Cut Sequence', category: 'reels',    label: 'Reels',    size: '10.1 MB', role: 'Cut · Transitions · Rhythm',     tools: ['Premiere Pro', 'CapCut'],         note: 'Short-form cut paced for Reels & Shorts retention.' },
   { id: 3,  file: 'Sample Media Clip 3.mp4',  title: 'Clip 03 — Clutch Highlight',  category: 'bgmi',     label: 'BGMI',     size: '12.1 MB', role: 'Montage · Sync · Grade',         tools: ['Premiere Pro', 'After Effects'],  note: 'High-energy esports moment from your media vault.' },
@@ -22,8 +23,8 @@ const VIDEOS = [
   { id: 17, file: 'Sample Media Clip 17.mp4', title: 'Clip 17 — Finale Reel',       category: 'featured', label: 'Featured', size: '5.9 MB',  role: 'Closing Cut · Polish',           tools: ['Premiere Pro'],                   note: 'Closing piece wrapping up the 17-video showcase.' }
 ];
 
-// Featured best-work indices (Clips 01, 08, 10)
-const FEATURED_INDICES = [0, 7, 9];
+// Featured best-work indices (Main Showreel, Clip 01, Clip 08)
+const FEATURED_INDICES = [0, 1, 8];
 
 // Web Dev Portfolio showcase items
 const DEV_PROJECTS = [
@@ -90,6 +91,7 @@ const DEV_PROJECTS = [
 ];
 
 function videoUrl(filename) {
+  if (filename === 'Portfolio.mp4') return 'videos/Portfolio.mp4';
   return `videos/${filename.replace(/ /g, '-X0')}`;
 }
 
@@ -114,6 +116,27 @@ const heroExpandBtn = document.getElementById('heroExpandBtn');
 
 let heroIndex = 0;
 
+function updateSoundUi() {
+  const soundOn = !heroVideo.muted;
+  soundToggle.setAttribute('aria-pressed', String(soundOn));
+  soundToggle.innerHTML = soundOn ? '&#128266; Sound ON' : '&#128263; Tap for Sound';
+  soundToggle.classList.toggle('hud-btn-cyan', soundOn);
+}
+
+function tryPlayHeroWithSoundFallback() {
+  heroVideo.muted = false;
+  updateSoundUi();
+  const playPromise = heroVideo.play();
+  if (playPromise && typeof playPromise.catch === 'function') {
+    playPromise.catch(() => {
+      // Browsers block unmuted autoplay before first interaction; start muted and unmute on first click
+      heroVideo.muted = true;
+      updateSoundUi();
+      heroVideo.play().catch(() => {});
+    });
+  }
+}
+
 function setHeroClip(index) {
   heroIndex = (index + VIDEOS.length) % VIDEOS.length;
   const clip = VIDEOS[heroIndex];
@@ -121,7 +144,7 @@ function setHeroClip(index) {
   heroVideo.src = videoUrl(clip.file);
   heroVideo.muted = wasMuted;
   heroVideo.play().catch(() => {});
-  heroCounter.textContent = `CLIP ${pad2(heroIndex + 1)} / ${VIDEOS.length}`;
+  heroCounter.textContent = heroIndex === 0 ? 'MAIN REEL' : `CLIP ${pad2(heroIndex)} / ${VIDEOS.length - 1}`;
 
   heroTabs.forEach((tab) => {
     const match = Number(tab.dataset.index) === heroIndex;
@@ -130,17 +153,34 @@ function setHeroClip(index) {
   });
 }
 
-heroTabs.forEach((tab) => tab.addEventListener('click', () => setHeroClip(Number(tab.dataset.index))));
+heroTabs.forEach((tab) => tab.addEventListener('click', () => {
+  heroVideo.muted = false;
+  updateSoundUi();
+  setHeroClip(Number(tab.dataset.index));
+}));
 heroPrevBtn.addEventListener('click', () => setHeroClip(heroIndex - 1));
 heroNextBtn.addEventListener('click', () => setHeroClip(heroIndex + 1));
 
 soundToggle.addEventListener('click', () => {
   heroVideo.muted = !heroVideo.muted;
-  const soundOn = !heroVideo.muted;
-  soundToggle.setAttribute('aria-pressed', String(soundOn));
-  soundToggle.textContent = soundOn ? 'Mute on' : 'Mute off';
-  if (soundOn) heroVideo.play().catch(() => {});
+  updateSoundUi();
+  if (!heroVideo.muted) heroVideo.play().catch(() => {});
 });
+
+// Clicking anywhere on the monitor screen unmutes & plays if muted
+heroVideo.addEventListener('click', () => {
+  if (heroVideo.muted) {
+    heroVideo.muted = false;
+    updateSoundUi();
+    heroVideo.play().catch(() => {});
+  } else if (heroVideo.paused) {
+    heroVideo.play().catch(() => {});
+  } else {
+    heroVideo.pause();
+  }
+});
+
+tryPlayHeroWithSoundFallback();
 
 heroExpandBtn.addEventListener('click', () => openVideoModal(heroIndex));
 
