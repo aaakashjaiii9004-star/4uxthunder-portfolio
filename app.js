@@ -90,7 +90,7 @@ const DEV_PROJECTS = [
 ];
 
 function videoUrl(filename) {
-  return `videos/${encodeURIComponent(filename)}`;
+  return `videos/${filename.replace(/ /g, '-X0')}`;
 }
 
 function pad2(n) {
