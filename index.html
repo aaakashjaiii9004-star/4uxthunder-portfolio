@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akash Jaiswar (4UxTHUNDER) — BGMI, Fitness, Video &amp; Web Portfolio</title>
+  <meta name="description" content="Portfolio of Akash Jaiswar (4UxTHUNDER) — 20-year-old BGMI gamer, Mumbai fitness athlete, esports content creator, video editor, and web developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Cyber Background Grid & Glows -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-violet" aria-hidden="true"></div>
+
+  <!-- Fixed Glass Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="4UxTHUNDER Home">
+        <span class="brand-mark" aria-hidden="true">&#9889;</span>
+        <div class="brand-copy">
+          <strong>4UxTHUNDER</strong>
+          <span>Akash Jaiswar</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#featured">Featured</a>
+        <a href="#vault">Video Vault</a>
+        <a href="#webdev">Web Dev</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a
+        href="https://wa.me/919004080764?text=Hi%20Akash%2C%20I%20saw%20your%204UxTHUNDER%20portfolio%20and%20want%20to%20work%20together!"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-cyan btn-sm"
+      >
+        WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Split Command-Center Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-chip">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>20 · MUMBAI, INDIA · OPEN FOR PROJECTS</span>
+          </div>
+
+          <p class="hero-kicker">BGMI CREATOR · FITNESS ATHLETE · EDITOR · WEB DEV</p>
+          <h1>
+            <span class="name-line">AKASH JAISWAR</span>
+            <span class="tag-line">4UxTHUNDER<span class="accent-bolt">.</span></span>
+          </h1>
+
+          <p class="hero-summary">
+            Competitive <strong>BGMI</strong> gamer, Indian fitness athlete, and creator from Mumbai.
+            I turn raw gameplay and training footage into high-retention edits — and build fast, bold websites for creators and brands.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#featured" class="btn btn-cyan">Watch Featured Work &#8595;</a>
+            <a
+              href="https://wa.me/919004080764?text=Hi%20Akash%2C%20I%20want%20to%20discuss%20a%20video%20edit%20or%20website."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              WhatsApp · 9004080764
+            </a>
+            <a
+              href="https://www.instagram.com/ig_thunder101/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-icon-text"
+            >
+              @ig_thunder101 &#8599;
+            </a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Quick stats">
+            <div class="metric">
+              <strong>17</strong>
+              <span>Video clips in vault</span>
+            </div>
+            <div class="metric">
+              <strong>BGMI</strong>
+              <span>Primary game focus</span>
+            </div>
+            <div class="metric">
+              <strong>2-in-1</strong>
+              <span>Video &amp; Web Dev</span>
+            </div>
+            <div class="metric">
+              <strong>&lt;24h</strong>
+              <span>Typical reply time</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right-side HUD Showreel Monitor -->
+        <div class="hero-monitor reveal">
+          <div class="monitor-frame">
+            <span class="hud-corner hud-tl" aria-hidden="true"></span>
+            <span class="hud-corner hud-tr" aria-hidden="true"></span>
+            <span class="hud-corner hud-bl" aria-hidden="true"></span>
+            <span class="hud-corner hud-br" aria-hidden="true"></span>
+
+            <div class="monitor-topbar">
+              <div class="rec-indicator">
+                <span class="rec-dot" aria-hidden="true"></span>
+                <span>SHOWREEL</span>
+              </div>
+              <span class="mono-pill" id="heroCounter">CLIP 01 / 17</span>
+            </div>
+
+            <div class="monitor-screen">
+              <video
+                id="heroVideo"
+                src="videos/Sample%20Media%20Clip%201.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+              ></video>
+              <div class="scanline-overlay" aria-hidden="true"></div>
+            </div>
+
+            <div class="monitor-controls">
+              <div class="monitor-tabs" role="tablist" aria-label="Featured reel selector">
+                <button class="m-tab is-active" type="button" role="tab" aria-selected="true" data-index="0">BGMI</button>
+                <button class="m-tab" type="button" role="tab" aria-selected="false" data-index="7">Fitness</button>
+                <button class="m-tab" type="button" role="tab" aria-selected="false" data-index="9">Creator</button>
+              </div>
+
+              <div class="monitor-btns">
+                <button class="hud-btn" id="heroPrevBtn" type="button" aria-label="Previous clip">&#8592;</button>
+                <button class="hud-btn" id="heroNextBtn" type="button" aria-label="Next clip">&#8594;</button>
+                <button class="hud-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="Toggle audio">Mute off</button>
+                <button class="hud-btn hud-btn-cyan" id="heroExpandBtn" type="button" aria-label="Open fullscreen player">&#x26F6;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic Marquee Strip -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>4UxTHUNDER</span><span class="sep">//</span>
+        <span>BGMI HIGHLIGHTS</span><span class="sep">//</span>
+        <span>INDIAN FITNESS ATHLETE</span><span class="sep">//</span>
+        <span>VIDEO EDITING</span><span class="sep">//</span>
+        <span>WEB DEVELOPMENT</span><span class="sep">//</span>
+        <span>MUMBAI, INDIA</span><span class="sep">//</span>
+        <span>4UxTHUNDER</span><span class="sep">//</span>
+        <span>BGMI HIGHLIGHTS</span><span class="sep">//</span>
+        <span>INDIAN FITNESS ATHLETE</span><span class="sep">//</span>
+        <span>VIDEO EDITING</span><span class="sep">//</span>
+        <span>WEB DEVELOPMENT</span><span class="sep">//</span>
+        <span>MUMBAI, INDIA</span><span class="sep">//</span>
+      </div>
+    </div>
+
+    <!-- Curated Featured Showcase (Best Work First) -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="sec-kicker">01 / CURATED SHOWCASE</span>
+            <h2>Strongest cuts <span class="text-cyan">first.</span></h2>
+            <p class="sec-sub">
+              Built on video-portfolio best practices: lead with your best work, clearly show your editing role, pacing, and tools used.
+            </p>
+          </div>
+          <a href="#vault" class="btn btn-ghost btn-sm">Browse all 17 clips &#8595;</a>
+        </div>
+
+        <div class="featured-grid" id="featuredGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 17-Video Vault -->
+    <section class="section section-deep" id="vault">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="sec-kicker">02 / COMPLETE MEDIA VAULT</span>
+            <h2>All 17 videos, <span class="text-violet">playable.</span></h2>
+            <p class="sec-sub">
+              Every video from your Premiere Pro folder. Filter by style, switch between grid and list view, hover to preview, or open cinema playback.
+            </p>
+          </div>
+
+          <div class="vault-toolbar">
+            <div class="filter-bar" id="videoFilters" role="group" aria-label="Filter videos">
+              <button class="filter-pill is-active" type="button" data-filter="all">All (17)</button>
+              <button class="filter-pill" type="button" data-filter="bgmi">BGMI</button>
+              <button class="filter-pill" type="button" data-filter="fitness">Fitness</button>
+              <button class="filter-pill" type="button" data-filter="reels">Reels</button>
+              <button class="filter-pill" type="button" data-filter="featured">Featured</button>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Switch layout view">
+              <button class="vt-btn is-active" id="gridViewBtn" type="button">Grid</button>
+              <button class="vt-btn" id="listViewBtn" type="button">List</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vault-grid" id="videoGrid">
+          <!-- Populated by app.js with all 17 clips -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Web Development Portfolio -->
+    <section class="section" id="webdev">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="sec-kicker">03 / WEB DEVELOPMENT</span>
+            <h2>Fast interfaces built to <span class="text-cyan">stand out.</span></h2>
+            <p class="sec-sub">
+              Concept &amp; showcase web builds tailored for BGMI esports, fitness athletes, and video creators. Click any card for technical breakdown.
+            </p>
+          </div>
+          <a href="#contact" class="btn btn-ghost btn-sm">Request a website &#8594;</a>
+        </div>
+
+        <div class="dev-grid" id="devGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section (Trust-building for freelance clients) -->
+    <section class="section section-deep" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="sec-kicker">04 / WORKFLOW</span>
+            <h2>How we turn raw clips into <span class="text-cyan">results.</span></h2>
+            <p class="sec-sub">A simple, transparent 4-step workflow whether you're hiring me for edits or a custom portfolio website.</p>
+          </div>
+        </div>
+
+        <div class="process-grid reveal">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Brief &amp; Assets</h3>
+            <p>Send your raw BGMI clips, gym footage, or website goals via WhatsApp or Gmail with your target style and deadline.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Cut &amp; Structure</h3>
+            <p>I build the hook first, tighten pacing to maximize retention, or wireframe a clean responsive web layout.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Sound &amp; Polish</h3>
+            <p>Beat-synced transitions, crisp captions, sound design, and color grading — or smooth animations &amp; fast load speed.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>Revisions &amp; Deliver</h3>
+            <p>Quick feedback rounds so everything feels sharp, then final export in full quality ready to upload or launch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Arsenal -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid reveal">
+          <div class="id-card">
+            <div class="id-header">
+              <span>PLAYER / CREATOR ID</span>
+              <span class="id-status">ACTIVE</span>
+            </div>
+            <div class="id-body">
+              <div class="id-emblem" aria-hidden="true">4U</div>
+              <h3>Akash Jaiswar</h3>
+              <p class="id-tag">@ig_thunder101 · 4UxTHUNDER</p>
+
+              <div class="id-specs">
+                <div><span>AGE</span><strong>20</strong></div>
+                <div><span>BASE</span><strong>Mumbai, IN</strong></div>
+                <div><span>GAME</span><strong>BGMI</strong></div>
+                <div><span>FOCUS</span><strong>Fitness · Edit · Web</strong></div>
+              </div>
+            </div>
+            <div class="id-footer">
+              <a href="https://wa.me/919004080764" target="_blank" rel="noopener noreferrer" class="id-link">WhatsApp &#8599;</a>
+              <a href="https://www.instagram.com/ig_thunder101/" target="_blank" rel="noopener noreferrer" class="id-link">Instagram &#8599;</a>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <span class="sec-kicker">05 / ABOUT ME</span>
+            <h2>Athlete discipline. <span class="text-cyan">Creator</span> instinct.</h2>
+            <p>
+              I'm <strong>Akash Jaiswar</strong> — known in gaming as <strong>4UxTHUNDER</strong> — a 20-year-old BGMI player, Indian fitness athlete, and esports content creator based in Mumbai.
+            </p>
+            <p>
+              Training in the gym and competing in BGMI taught me the same thing: consistency and timing win. I bring that energy into both <strong>video editing</strong> (making every second earn attention) and <strong>web development</strong> (building sleek, fast sites that actually feel unique).
+            </p>
+
+            <div class="arsenal-block">
+              <span class="arsenal-label">TOOLS &amp; STACK</span>
+              <div class="arsenal-tags">
+                <span>Premiere Pro</span>
+                <span>After Effects</span>
+                <span>CapCut</span>
+                <span>DaVinci Resolve</span>
+                <span>HTML5 / CSS3</span>
+                <span>JavaScript</span>
+                <span>Responsive UI</span>
+                <span>Sound Design</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Conversion Hub -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-info">
+            <span class="sec-kicker">06 / CONTACT</span>
+            <h2>Ready to level up your <span class="text-cyan">content?</span></h2>
+            <p class="sec-sub">
+              DM me for BGMI montages, Reels/YouTube editing, fitness collabs, or a custom portfolio website. Fastest response on WhatsApp.
+            </p>
+
+            <div class="contact-cards">
+              <a
+                class="c-card"
+                href="https://wa.me/919004080764?text=Hi%20Akash%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20connect!"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="c-label">WHATSAPP / PHONE</span>
+                <strong>+91 90040 80764</strong>
+                <span class="c-arrow">&#8599;</span>
+              </a>
+
+              <a class="c-card" href="mailto:aaakashjaiii9004@gmail.com">
+                <span class="c-label">GMAIL</span>
+                <strong>aaakashjaiii9004@gmail.com</strong>
+                <span class="c-arrow">&#8599;</span>
+              </a>
+
+              <a
+                class="c-card"
+                href="https://www.instagram.com/ig_thunder101/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="c-label">INSTAGRAM</span>
+                <strong>@ig_thunder101</strong>
+                <span class="c-arrow">&#8599;</span>
+              </a>
+
+              <div class="c-card c-card-static">
+                <span class="c-label">LOCATION</span>
+                <strong>Mumbai, India · Remote Worldwide</strong>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <h3>Start a project</h3>
+            <div class="field">
+              <label for="senderName">Your name</label>
+              <input type="text" id="senderName" placeholder="e.g. Rohan / Team Name" required />
+            </div>
+
+            <div class="field">
+              <label for="serviceType">Service needed</label>
+              <select id="serviceType">
+                <option value="BGMI Montage / Esports Edit">BGMI Montage / Esports Edit</option>
+                <option value="Reels / Shorts / YouTube Editing">Reels / Shorts / YouTube Editing</option>
+                <option value="Custom Portfolio / Website Build">Custom Portfolio / Website Build</option>
+                <option value="Fitness / Creator Collaboration">Fitness / Creator Collaboration</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="projectDetails">Project details</label>
+              <textarea id="projectDetails" rows="4" placeholder="Tell me your idea, deadline, or reference style..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-cyan btn-full">Send via WhatsApp &#8594;</button>
+            <button type="button" class="btn btn-ghost btn-full" id="sendEmailBtn">Or prepare Gmail draft</button>
+            <p class="form-hint" id="formHint">Opens WhatsApp directly to +91 90040 80764 with your message ready.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 <strong>Akash Jaiswar (4UxTHUNDER)</strong> · Mumbai, India</p>
+      <div class="footer-links">
+        <a href="https://wa.me/919004080764" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="mailto:aaakashjaiii9004@gmail.com">Gmail</a>
+        <a href="https://www.instagram.com/ig_thunder101/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cinema Video Lightbox Modal -->
+  <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalVideoTitle" hidden>
+    <div class="modal-backdrop" data-close="videoModal"></div>
+    <button class="modal-close" type="button" data-close="videoModal" aria-label="Close video player">&times;</button>
+
+    <div class="modal-content">
+      <div class="modal-stage">
+        <button class="modal-nav modal-prev" id="modalPrevBtn" type="button" aria-label="Previous video">&#8592;</button>
+        <video id="modalVideo" controls playsinline preload="metadata"></video>
+        <button class="modal-nav modal-next" id="modalNextBtn" type="button" aria-label="Next video">&#8594;</button>
+      </div>
+
+      <div class="modal-meta">
+        <div>
+          <span class="modal-badge" id="modalVideoCategory">BGMI</span>
+          <h3 id="modalVideoTitle">Clip Title</h3>
+          <p id="modalVideoDesc">Description</p>
+        </div>
+        <span class="modal-index" id="modalVideoIndex">01 / 17</span>
+      </div>
+
+      <div class="modal-strip" id="modalClipStrip" aria-label="Jump to any clip"></div>
+    </div>
+  </div>
+
+  <!-- Web Dev Project Modal -->
+  <div class="modal" id="devModal" role="dialog" aria-modal="true" aria-labelledby="devModalTitle" hidden>
+    <div class="modal-backdrop" data-close="devModal"></div>
+    <button class="modal-close" type="button" data-close="devModal" aria-label="Close project details">&times;</button>
+
+    <div class="modal-card">
+      <span class="modal-badge" id="devModalTag">WEB BUILD</span>
+      <h3 id="devModalTitle">Project Title</h3>
+      <p class="dev-modal-sub" id="devModalSub"></p>
+      <p class="dev-modal-desc" id="devModalDesc"></p>
+      <ul class="dev-feature-list" id="devModalFeatures"></ul>
+      <div class="dev-modal-actions">
+        <a
+          href="https://wa.me/919004080764?text=Hi%20Akash%2C%20I%20want%20a%20website%20similar%20to%20your%20portfolio%20showcase!"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-cyan btn-sm"
+        >
+          Ask about this build &#8599;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
